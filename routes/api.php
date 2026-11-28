@@ -1,5 +1,6 @@
 <?php
 
+<<<<<<< HEAD
 use App\Http\Controllers\Api\V1\AIChatController;
 use App\Http\Controllers\Api\V1\ExecutiveAssistantController;
 use App\Http\Controllers\Api\V1\MaterialImportController;
@@ -25,3 +26,8 @@ Route::middleware(['auth:api'])->prefix('v1/ai/chat')->group(function () {
     Route::patch('conversations/{id}', [AIChatController::class, 'renameConversation']);
     Route::delete('conversations/{id}/messages', [AIChatController::class, 'clearMessages']);
 });
+=======
+use App\Http\Controllers\Api\MaterialAiImportController;
+use Illuminate\Support\Facades\Route;
+
+>>>>>>> aiExcel

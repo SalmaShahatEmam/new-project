@@ -1,7 +1,11 @@
 <?php
 
+<<<<<<< HEAD
 use App\Http\Controllers\Api\V1\AIChatController;
 use App\Http\Controllers\Api\V1\Dashboard\OrderController;
+=======
+use App\Http\Controllers\Api\MaterialAiImportController;
+>>>>>>> aiExcel
 use App\Http\Controllers\Api\V1\Dashboard\ActivityHistoryController;
 use App\Http\Controllers\Api\V1\Dashboard\AssistantController;
 use App\Http\Controllers\Api\V1\Dashboard\AuthController;
@@ -120,6 +124,7 @@ Route::middleware(['auth:api'])->group(function () {
     Route::get('my-prices', [ResourceController::class, 'myPrices']);
 
     Route::post('resources/{resource}/prices', [ResourceController::class, 'storePrices']);
+Route::post('materials/ai-import', [MaterialAiImportController::class, 'import']);
 
     // Categories
     Route::apiResource('categories', CategoryController::class);

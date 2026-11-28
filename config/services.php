@@ -88,5 +88,14 @@ return [
         'timeout' => env('ASSISTANT_TIMEOUT', 45),
     ],
 
+    'gemini' => [
+        'api_key' => env('GEMINI_API_KEY'),
+        'model' => env('GEMINI_MODEL', 'gemini-2.5-flash'),
+        'base_url' => env('GEMINI_BASE_URL', 'https://generativelanguage.googleapis.com/v1beta'),
+        'timeout' => (int) env('GEMINI_TIMEOUT', 60),
+        'chunk_size' => (int) env('GEMINI_IMPORT_CHUNK_SIZE', 25),
+        'max_rows' => (int) env('GEMINI_IMPORT_MAX_ROWS', 500),
+    ],
+
 ];
 >>>>>>> 3b3a2e919529b8b2c610c7206d226b7267756d25
