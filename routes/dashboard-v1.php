@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\MaterialAiImportController;
 use App\Http\Controllers\Api\V1\Dashboard\ActivityHistoryController;
 use App\Http\Controllers\Api\V1\Dashboard\AssistantController;
 use App\Http\Controllers\Api\V1\Dashboard\AuthController;
@@ -9,8 +10,8 @@ use App\Http\Controllers\Api\V1\Dashboard\PermissionController;
 use App\Http\Controllers\Api\V1\Dashboard\ProjectController;
 use App\Http\Controllers\Api\V1\Dashboard\ResourceController;
 use App\Http\Controllers\Api\V1\Dashboard\RoleController;
-use App\Http\Controllers\Api\V1\Dashboard\SiteController;
 use App\Http\Controllers\Api\V1\Dashboard\SettingController;
+use App\Http\Controllers\Api\V1\Dashboard\SiteController;
 use App\Http\Controllers\Api\V1\Dashboard\SupplierController;
 use App\Http\Controllers\Api\V1\Dashboard\UnitController;
 use App\Http\Controllers\Api\V1\Dashboard\UserController;
@@ -84,6 +85,7 @@ Route::middleware(['auth:api'])->group(function () {
     Route::get('my-prices', [ResourceController::class, 'myPrices']);
 
     Route::post('resources/{resource}/prices', [ResourceController::class, 'storePrices']);
+Route::post('materials/ai-import', [MaterialAiImportController::class, 'import']);
 
     // Categories
     Route::apiResource('categories', CategoryController::class);

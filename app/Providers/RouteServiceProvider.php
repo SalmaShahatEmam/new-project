@@ -36,6 +36,10 @@ class RouteServiceProvider extends ServiceProvider
             array_push($this->apiMiddlewares, 'apikey');
         }
         $this->routes(function () {
+            Route::middleware('api')
+                ->prefix('api')
+                ->group(base_path('routes/api.php'));
+
             Route::middleware($this->apiMiddlewares)
             ->prefix('dashboard-api/v1')
             ->namespace($this->dashboardApiNamespace)
