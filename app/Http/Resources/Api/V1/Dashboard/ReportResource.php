@@ -10,6 +10,17 @@ class ReportResource extends JsonResource
     {
         $this->loadMissing(['site', 'user', 'resource', 'supplier']);
 
+        $relatedResource = $this->resource?->resource;
+
+        $price = (float) ($this->price ?? 0);
+        $tax = (float) ($this->tax ?? 0);
+        $quantity = (float) ($this->quantity ?? 0);
+
+        $itemAfterTax = $price + ($tax * $price / 100);
+        $totalBeforeTax = $quantity * $price;
+        $totalAfterTax = $quantity * $itemAfterTax;
+        $totalTax = $quantity * ($tax * $price / 100);
+
         return [
             'id' => $this->id,
             'site_id' => $this->site_id,
@@ -24,13 +35,17 @@ class ReportResource extends JsonResource
             ] : null,
             'report_type' => $this->report_type?->value ?? $this->report_type,
             'resource_id' => $this->resource_id,
-            'resource' => $this->resource ? [
-                'id' => $this->resource->id,
-                'name' => $this->translateValue($this->resource->name),
+            'resource' => $relatedResource ? [
+                'id' => $relatedResource->id,
+                'name' => $this->translateValue($relatedResource->name),
             ] : null,
             'quantity' => $this->quantity,
             'price' => $this->price,
             'tax' => $this->tax,
+            'item_after_tax' => $itemAfterTax,
+            'total_before_tax' => $totalBeforeTax,
+            'total_after_tax' => $totalAfterTax,
+            'total_tax' => $totalTax,
             'supplier_id' => $this->supplier_id,
             'supplier' => $this->supplier ? [
                 'id' => $this->supplier->id,
