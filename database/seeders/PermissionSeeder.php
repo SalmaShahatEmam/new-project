@@ -57,7 +57,11 @@ class PermissionSeeder extends Seeder
         $adminModels = [
             'users', 'roles', 'permissions', 'notifications', 'settings',  'resources', 
             'categories', 'projects',
+<<<<<<< HEAD
             "locations"  , "suppliers" , "units", "sites"
+=======
+            "locations"  , "suppliers" , "units"
+>>>>>>> 3b3a2e919529b8b2c610c7206d226b7267756d25
         ];
 
     

@@ -25,6 +25,7 @@ return new class extends Migration
             });
         }
 
+<<<<<<< HEAD
         if (Schema::hasColumn('project_resources', 'project_engineer_id')) {
             Schema::table('project_resources', function (Blueprint $table) {
                 $table->dropColumn('project_engineer_id');
@@ -36,6 +37,12 @@ return new class extends Migration
                 $table->foreignId('engineer_id')->constrained('users');
             });
         }
+=======
+        Schema::table('project_resources', function (Blueprint $table) {
+            $table->dropColumn('project_engineer_id');
+            $table->foreignId('engineer_id')->constrained('users');
+        });
+>>>>>>> 3b3a2e919529b8b2c610c7206d226b7267756d25
     }
 
     /**
@@ -43,6 +50,7 @@ return new class extends Migration
      */
     public function down(): void
     {
+<<<<<<< HEAD
         if (Schema::hasColumn('project_resources', 'engineer_id')) {
             Schema::table('project_resources', function (Blueprint $table) {
                 $table->dropConstrainedForeignId('engineer_id');
@@ -54,5 +62,11 @@ return new class extends Migration
                 $table->foreignId('project_engineer_id')->nullable()->constrained('project_engineers')->cascadeOnDelete();
             });
         }
+=======
+        Schema::table('project_resources', function (Blueprint $table) {
+            $table->dropConstrainedForeignId('engineer_id');
+            $table->foreignId('project_engineer_id')->nullable()->constrained('project_engineers')->cascadeOnDelete();
+        });
+>>>>>>> 3b3a2e919529b8b2c610c7206d226b7267756d25
     }
 };

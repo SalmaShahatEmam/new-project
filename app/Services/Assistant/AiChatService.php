@@ -63,8 +63,11 @@ $this->assistantService->answer($message);
         // 5. Query AI Assistant Service
         try {
             $aiResponse = $this->assistantService->answer($message);
+<<<<<<< HEAD
 
         
+=======
+>>>>>>> 3b3a2e919529b8b2c610c7206d226b7267756d25
             $answer = $aiResponse['answer'] ?? '';
             $rawResults = $aiResponse['sources'] ?? [];
         } catch (Throwable $e) {

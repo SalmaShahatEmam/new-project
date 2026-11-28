@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <?php
 
 return [
@@ -293,3 +294,300 @@ return [
     ],
 
 ];
+=======
+<?php
+
+return [
+    'site_problem_update_required_fields' => 'Provide at least one field to update: status, assigned user, or priority.',
+
+    /*
+    |--------------------------------------------------------------------------
+    | Validation Language Lines
+    |--------------------------------------------------------------------------
+    |
+    | The following language lines contain the default error messages used by
+    | the validator class. Some of these rules have multiple versions such
+    | as the size rules. Feel free to tweak each of these messages here.
+    |
+    */
+
+    'accepted' => 'The :attribute must be accepted.',
+    'accepted_if' => 'The :attribute must be accepted when :other is :value.',
+    'active_url' => 'The :attribute is not a valid URL.',
+    'after' => 'The :attribute must be a date after :date.',
+    'after_or_equal' => 'The :attribute must be a date after or equal to :date.',
+    'alpha' => 'The :attribute must only contain letters.',
+    'alpha_dash' => 'The :attribute must only contain letters, numbers, dashes and underscores.',
+    'alpha_num' => 'The :attribute must only contain letters and numbers.',
+    'array' => 'The :attribute must be an array.',
+    'before' => 'The :attribute must be a date before :date.',
+    'before_or_equal' => 'The :attribute must be a date before or equal to :date.',
+    'between' => [
+        'array' => 'The :attribute must have between :min and :max items.',
+        'file' => 'The :attribute must be between :min and :max kilobytes.',
+        'numeric' => 'The :attribute must be between :min and :max.',
+        'string' => 'The :attribute must be between :min and :max characters.',
+    ],
+    'boolean' => 'The :attribute field must be true or false.',
+    'confirmed' => 'The :attribute confirmation does not match.',
+    'current_password' => 'The password is incorrect.',
+    'date' => 'The :attribute is not a valid date.',
+    'date_equals' => 'The :attribute must be a date equal to :date.',
+    'date_format' => 'The :attribute does not match the format :format.',
+    'declined' => 'The :attribute must be declined.',
+    'declined_if' => 'The :attribute must be declined when :other is :value.',
+    'different' => 'The :attribute and :other must be different.',
+    'digits' => 'The :attribute must be :digits digits.',
+    'digits_between' => 'The :attribute must be between :min and :max digits.',
+    'dimensions' => 'The :attribute has invalid image dimensions.',
+    'distinct' => 'The :attribute field has a duplicate value.',
+    'doesnt_end_with' => 'The :attribute may not end with one of the following: :values.',
+    'doesnt_start_with' => 'The :attribute may not start with one of the following: :values.',
+    'email' => 'The :attribute must be a valid email address.',
+    'ends_with' => 'The :attribute must end with one of the following: :values.',
+    'enum' => 'The selected :attribute is invalid.',
+    'phone' => 'The :attribute field must be a valid number.',
+    'exists' => 'The selected :attribute is invalid.',
+    'file' => 'The :attribute must be a file.',
+    'filled' => 'The :attribute field must have a value.',
+    'gt' => [
+        'array' => 'The :attribute must have more than :value items.',
+        'file' => 'The :attribute must be greater than :value kilobytes.',
+        'numeric' => 'The :attribute must be greater than :value.',
+        'string' => 'The :attribute must be greater than :value characters.',
+    ],
+    'gte' => [
+        'array' => 'The :attribute must have :value items or more.',
+        'file' => 'The :attribute must be greater than or equal to :value kilobytes.',
+        'numeric' => 'The :attribute must be greater than or equal to :value.',
+        'string' => 'The :attribute must be greater than or equal to :value characters.',
+    ],
+    'image' => 'The :attribute must be an image.',
+    'in' => 'The selected :attribute is invalid.',
+    'in_array' => 'The :attribute field does not exist in :other.',
+    'integer' => 'The :attribute must be an integer.',
+    'ip' => 'The :attribute must be a valid IP address.',
+    'ipv4' => 'The :attribute must be a valid IPv4 address.',
+    'ipv6' => 'The :attribute must be a valid IPv6 address.',
+    'json' => 'The :attribute must be a valid JSON string.',
+    'lt' => [
+        'array' => 'The :attribute must have less than :value items.',
+        'file' => 'The :attribute must be less than :value kilobytes.',
+        'numeric' => 'The :attribute must be less than :value.',
+        'string' => 'The :attribute must be less than :value characters.',
+    ],
+    'lte' => [
+        'array' => 'The :attribute must not have more than :value items.',
+        'file' => 'The :attribute must be less than or equal to :value kilobytes.',
+        'numeric' => 'The :attribute must be less than or equal to :value.',
+        'string' => 'The :attribute must be less than or equal to :value characters.',
+    ],
+    'mac_address' => 'The :attribute must be a valid MAC address.',
+    'max' => [
+        'array' => 'The :attribute must not have more than :max items.',
+        'file' => 'The :attribute must not be greater than :max kilobytes.',
+        'numeric' => 'The :attribute must not be greater than :max.',
+        'string' => 'The :attribute must not be greater than :max characters.',
+    ],
+    'max_digits' => 'The :attribute must not have more than :max digits.',
+    'mimes' => 'The :attribute must be a file of type: :values.',
+    'mimetypes' => 'The :attribute must be a file of type: :values.',
+    'min' => [
+        'array' => 'The :attribute must have at least :min items.',
+        'file' => 'The :attribute must be at least :min kilobytes.',
+        'numeric' => 'The :attribute must be at least :min.',
+        'string' => 'The :attribute must be at least :min characters.',
+    ],
+    'min_digits' => 'The :attribute must have at least :min digits.',
+    'multiple_of' => 'The :attribute must be a multiple of :value.',
+    'not_in' => 'The selected :attribute is invalid.',
+    'not_regex' => 'The :attribute format is invalid.',
+    'numeric' => 'The :attribute must be a number.',
+    'password' => [
+        'letters' => 'The :attribute must contain at least one letter.',
+        'mixed' => 'The :attribute must contain at least one uppercase and one lowercase letter.',
+        'numbers' => 'The :attribute must contain at least one number.',
+        'symbols' => 'The :attribute must contain at least one symbol.',
+        'uncompromised' => 'The given :attribute has appeared in a data leak. Please choose a different :attribute.',
+    ],
+    'present' => 'The :attribute field must be present.',
+    'prohibited' => 'The :attribute field is prohibited.',
+    'prohibited_if' => 'The :attribute field is prohibited when :other is :value.',
+    'prohibited_unless' => 'The :attribute field is prohibited unless :other is in :values.',
+    'prohibits' => 'The :attribute field prohibits :other from being present.',
+    'regex' => 'The :attribute format is invalid.',
+    'required' => 'The :attribute field is required.',
+    'required_array_keys' => 'The :attribute field must contain entries for: :values.',
+    'required_if' => 'The :attribute field is required when :other is :value.',
+    'required_unless' => 'The :attribute field is required unless :other is in :values.',
+    'required_with' => 'The :attribute field is required when :values is present.',
+    'required_with_all' => 'The :attribute field is required when :values are present.',
+    'required_without' => 'The :attribute field is required when :values is not present.',
+    'required_without_all' => 'The :attribute field is required when none of :values are present.',
+    'same' => 'The :attribute and :other must match.',
+    'size' => [
+        'array' => 'The :attribute must contain :size items.',
+        'file' => 'The :attribute must be :size kilobytes.',
+        'numeric' => 'The :attribute must be :size.',
+        'string' => 'The :attribute must be :size characters.',
+    ],
+    'starts_with' => 'The :attribute must start with one of the following: :values.',
+    'string' => 'The :attribute must be a string.',
+    'timezone' => 'The :attribute must be a valid timezone.',
+    'unique' => 'The :attribute has already been taken.',
+    'uploaded' => 'The :attribute failed to upload.',
+    'url' => 'The :attribute must be a valid URL.',
+    'uuid' => 'The :attribute must be a valid UUID.',
+
+    /*
+    |--------------------------------------------------------------------------
+    | Custom Validation Language Lines
+    |--------------------------------------------------------------------------
+    |
+    | Here you may specify custom validation messages for attributes using the
+    | convention "attribute.rule" to name the lines. This makes it quick to
+    | specify a specific custom language line for a given attribute rule.
+    |
+    */
+
+    'custom' => [
+        'resources' => [
+            'prohibited_unless' => 'Resource items may only be sent for labor, materials, or equipment reports.',
+        ],
+        'attachments.*' => [
+            'mimes' => 'Each attachment must be a supported image, PDF, Word, or Excel file.',
+            'max' => 'Each attachment must not exceed 10 MB.',
+            'uploaded' => 'The attachment failed to upload. Please try again.',
+        ],
+        'report_type' => [
+            'in' => 'Select a valid report type: labor, materials, equipment, or issues.',
+        ],
+        'attribute-name' => [
+            'rule-name' => 'custom-message',
+        ],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Custom Validation Attributes
+    |--------------------------------------------------------------------------
+    |
+    | The following language lines are used to swap our attribute placeholder
+    | with something more reader friendly such as "E-Mail Address" instead
+    | of "email". This simply helps us make our message more expressive.
+    |
+    */
+
+    'attributes' => [
+        'site_id' => 'site',
+        'project_id' => 'project',
+        'id' => 'ID',
+        'name' => 'name',
+        'user_id' => 'user',
+        'user_ids' => 'users',
+        'user_ids.*' => 'user',
+        'description' => 'description',
+        'contract_date' => 'contract date',
+        'duration_in_months' => 'duration in months',
+        'location_id' => 'location',
+        'priority' => 'priority',
+        'explanation' => 'problem description',
+        'causes' => 'causes',
+        'notes' => 'notes',
+        'founded_by' => 'reported by',
+        'assigned_to' => 'assigned user',
+        'suggested_solutions' => 'suggested solutions',
+        'suggested_solutions.*' => 'suggested solution',
+        'attachments' => 'attachments',
+        'attachments.*' => 'attachment',
+        'report_type' => 'report type',
+        'resources' => 'resource items',
+        'resources.*.resource_id' => 'resource',
+        'resources.*.quantity' => 'quantity',
+        'resources.*.supplier_id' => 'supplier',
+        'resources.*.report_content' => 'report details',
+        'resources.*.notes' => 'report notes',
+        'resources.*.location_id' => 'resource location',
+        'resources.*.note' => 'resource note',
+        'resources.*' => 'resource item',
+        'resource_id' => 'resource',
+        'quantity' => 'quantity',
+        'supplier_id' => 'supplier',
+        'report_content' => 'report details',
+        'section_name' => 'section name',
+        'engineer_id' => 'engineer',
+        'Structural_id' => 'structural engineer',
+        'Architectural_id' => 'architectural engineer',
+        'Electrical_id' => 'electrical engineer',
+        'Mechanical_id' => 'mechanical engineer',
+        'deadline' => 'deadline',
+        'dead_line' => 'deadline',
+        'end_date' => 'end date',
+        'reopen_reason' => 'reason for reopening',
+        'reject_message' => 'rejection reason',
+        'note' => 'note',
+        'report_date' => 'report date',
+        'date' => 'date',
+        'page' => 'page',
+        'limit' => 'results per page',
+        'order' => 'sort order',
+        'orderBy' => 'sort field',
+        'role_id' => 'role',
+        "days "=>"days",
+        'blocks_num' => 'Block Number',
+        'governorate_id' => 'Governorate',
+        'description_ar' => 'Description In Arabic',
+        'description_en' => 'Description In English',
+        'weight' => 'Weight',
+        'tenant_id' => 'Store',
+        'unit_id' => 'Unit',
+        'harvest_date' => 'Harvest Date',
+        'cultivation_place' => 'Cultivation Place',
+        'status' => 'Status',
+        'image_id' => 'image',
+        'images_ids' => 'Gallery',
+        'prices' => 'prices',
+        'prices.*.price' => 'price',
+        'prices.*.maxQty' => 'max Qty',
+        'prices.*.minQty' => 'min Qty',
+        'prices.*.discount' => 'discount',
+        'prices.*.discount_type' => 'discount type',
+        'owner.personal_id' => 'Owner Personal ID',
+        'owner.name' => 'Owner Name',
+        'owner.birth_country_id' => 'Owner Birth Country',
+        'owner.governorate_id' => 'Owner Governorate',
+        'owner.area_id' => 'Owner Area',
+        'owner.block_number' => 'Owner Block Number',
+        'owner.birth_date' => 'Owner Birth Date',
+        'business_type_id' => 'Business Type',
+        'trade_type' => 'Trade Type',
+        'area_id' => 'Area',
+        'current_file_id' => 'Image',
+        'file_id' => 'File',
+        'owner.address' => 'Owner Address',
+        'owner.phone.*' => 'Owner Phone',
+        'owner.phone' => 'Owner Phone',
+        'bank.name' => 'Bank Name',
+        'bank.iban_number' => 'Bank IBAN Number',
+        'bank.account_number' => 'Bank Account Number',
+        'bank.branch_address' => 'Bank Branch Address',
+        'bank.account_holder' => 'bank Account Holder',
+        'bank.swift_code' => 'swift Code',
+        'customer.id' => 'customer',
+        'customer_type_id' => 'customer type',
+        'aaddress_name'=>'address name',
+        'address_details'=>'address details',
+        'block_name'=>'block name',
+        "from"=>"from",
+        'about_ar'=> 'about store in arabic',
+        'about_en'=> 'about store in english',
+        'commercial_license_expiration_date'=>'commercial license expiration date',
+        'rental_contract_date'=>'rental contract date',
+        'commercialLicenseFile'=>'commercial license file',
+        'rentalContractFile'=>'rental contract file',
+        'role_permissions'=>'permissions',
+
+    ],
+
+];
+>>>>>>> 3b3a2e919529b8b2c610c7206d226b7267756d25

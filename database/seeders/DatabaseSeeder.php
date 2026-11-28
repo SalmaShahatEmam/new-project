@@ -17,7 +17,6 @@ class DatabaseSeeder extends Seeder
         $this->call([
             SettingSeeder::class,
             PermissionSeeder::class,
-            SitesAdminPermissionSeeder::class,
             EstimationEngineerPermissionSeeder::class,
             PurchaseEngineerPermissionSeeder::class,
             SiteEngineerPermissionSeeder::class,

@@ -1,3 +1,7 @@
+
+
+
+
 <?php
 
 namespace App\Providers;
@@ -26,7 +30,7 @@ class RepositoryServiceProvider extends ServiceProvider
 
     protected function getModels(): Collection
     {
-        $files = glob(app_path('Models/*.php')) ?: [];
+        $files = Storage::disk('app')->files('Models');
         return collect($files)->map(function ($file) {
             return basename($file, '.php');
         });

@@ -36,7 +36,11 @@ class AIChatController extends Controller
      */
     public function sendMessage(SendMessageRequest $request): JsonResponse
     {
+<<<<<<< HEAD
         try {
+=======
+    try {
+>>>>>>> 3b3a2e919529b8b2c610c7206d226b7267756d25
             $user = $request->user();
             $validated = $request->validated();
 

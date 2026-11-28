@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 {
     "currency":"SAR",
     "otp_message" :"Your OTP :code Please Donot Share it , Avaliable for 3 minutes",
@@ -5,4 +6,10 @@
     "Approved order item #:id cannot be changed.":"Approved order item #:id cannot be changed.",
     "Approved order item :name cannot be changed.":"The approved item \":name\" cannot be changed.",
     "Approved order item :name cannot be removed.":"The approved item \":name\" cannot be removed."
+=======
+{
+    "currency":"SAR",
+    "otp_message" :"Your OTP :code Please Donot Share it , Avaliable for 3 minutes",
+    "otp-sucess":"Your account has been created and your information has been sent to the administration for review. You will receive a text message if it is approved."
+>>>>>>> 3b3a2e919529b8b2c610c7206d226b7267756d25
 }

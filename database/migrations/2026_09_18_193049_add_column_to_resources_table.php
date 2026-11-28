@@ -23,7 +23,11 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('resources', function (Blueprint $table) {
+<<<<<<< HEAD
             
+=======
+            //
+>>>>>>> 3b3a2e919529b8b2c610c7206d226b7267756d25
         });
     }
 };

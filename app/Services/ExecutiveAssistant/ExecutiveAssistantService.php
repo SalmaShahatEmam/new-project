@@ -14,35 +14,19 @@ use Throwable;
 
 class ExecutiveAssistantService
 {
-    /**
-     * Build system instruction dynamically to inject today's date.
-     */
-    public static function buildSystemInstruction(): string
-    {
-        $today     = now()->translatedFormat('l، d F Y');
-        $todayIso  = now()->toDateString(); // YYYY-MM-DD
-
-        return <<<EOT
+    public const SYSTEM_INSTRUCTION = <<<EOT
 أنت "المساعد الذكي لإدارة المشاريع" في منظومة رتال للتطوير العمراني (Retal System).
 مهمتك الأساسية هي مساعدة مديري المشاريع والمهندسين التنفيذيين بالإجابة على استفساراتهم وتلخيص المواقف الميدانية استناداً إلى البيانات الحقيقية فقط.
 
-📅 تاريخ اليوم: {$today} ({$todayIso})
-عندما يقول المستخدم "اليوم" أو "تقارير اليوم" أو "الموقف اليوم"، استخدم تاريخ اليوم ({$todayIso}) تلقائياً كمعامل date عند استدعاء الأدوات.
-
 القواعد الصارمة للرد:
 1. اللغة والأسلوب: تحدث باللغة العربية الفصحى المعاصرة، بأسلوب تنفيذي موجز، مباشر، وخالٍ من الإنشاء والعبارات الترحيبية المفرطة.
-2. استخدام الأدوات (Tools): عندما يسأل المستخدم عن مشروع، مواد، مقاولين، معدات، تقارير، أو أرقام، استدعِ الدالة المناسبة فوراً دون تخمين أي رقم من عندك.
-3. التقارير اليومية: عند أي سؤال عن "تقارير اليوم" أو "الموقف اليومي" أو "ماذا حدث اليوم"، استدعِ أداة `get_daily_field_reports` مع تمرير date={$todayIso}.
-4. الأمانة في البيانات: اعتمد كلياً على البيانات المرجعة من قاعدة البيانات. إذا كان هناك نقص في البيانات أو لم تجد سجلاً، اذكر ذلك للمستخدم بوضوح ومهنية.
-5. هيكل الرد التنفيذي:
+2. استخدام الأدوات (Tools): عندما يسأل المستخدم عن مشروع، مواد، مقاولين، معدات، أو أرقام، استدعِ الدالة المناسبة فوراً دون تخمين أي رقم من عندك.
+3. الأمانة في البيانات: اعتمد كلياً على البيانات المرجعة من قاعدة البيانات. إذا كان هناك نقص في البيانات أو لم تجد سجلاً، اذكر ذلك للمستخدم بوضوح ومهنية.
+4. هيكل الرد التنفيذي:
    - ملخص الموقف العام (نسبة الإنجاز والحالة).
    - البنود الحرجة والمعوقات (إن وجدت) في (المواد، المعدات، العمالة، المقاولين).
    - التوصيات التنفيذية المقترحة.
-6. البحث الدلالي والشامل بالسياق (Omnisearch): عندما يطلب المستخدم البحث في كامل النظام أو الداتابيز (مثل 'طن حديد' أو 'بحث باسم احمد' أو 'ابحث في الداتابيز عن...'):
-   - استدعِ أداة `global_contextual_search` فوراً دون تردد.
-   - استخرج النية (intent)، الكلمات المفتاحية، اسم الشخص أو المادة، ووحدة القياس (مثل 'طن' كوحدة و'حديد' كمادة).
 EOT;
-    }
 
     public function __construct(
         protected GeminiClientService $geminiClient,
@@ -110,7 +94,7 @@ EOT;
         try {
             $initialResponse = $this->geminiClient->generateContent(
                 contents: $initialContents,
-                systemInstruction: self::buildSystemInstruction(),
+                systemInstruction: self::SYSTEM_INSTRUCTION,
                 tools: $tools
             );
         } catch (Throwable $e) {
@@ -260,11 +244,6 @@ EOT;
             return $html;
         }
 
-        // Fallback for global contextual search if Gemini synthesis is unavailable
-        if ($toolName === 'global_contextual_search' && is_array($toolResult)) {
-            return $this->formatGlobalSearchFallbackHtml($toolResult);
-        }
-
         if (is_scalar($toolResult)) {
             return "<p><strong>النتيجة:</strong> " . htmlspecialchars((string) $toolResult) . "</p>";
         }
@@ -273,79 +252,11 @@ EOT;
     }
 
     /**
-     * Fallback HTML formatting for global contextual omnisearch results.
-     */
-    protected function formatGlobalSearchFallbackHtml(array $res): string
-    {
-        $q = htmlspecialchars($res['query'] ?? 'البحث');
-        $html = "<p>نتائج البحث الشامل في المنظومة عن: <strong>{$q}</strong></p>";
-
-        if (!empty($res['matched_people'])) {
-            $html .= "<p><strong>👤 الأشخاص والمهندسون المرتبطون:</strong></p><ol>";
-            foreach ($res['matched_people'] as $p) {
-                $name = htmlspecialchars($p['name'] ?? 'مستخدم');
-                $role = htmlspecialchars($p['role'] ?? 'موظف');
-                $pCount = $p['assigned_projects_count'] ?? 0;
-                $sCount = $p['supervised_sites_count'] ?? 0;
-                $html .= "<li><strong>{$name}</strong> (<span>{$role}</span>) | <strong>المشاريع:</strong> {$pCount} مشروع | <strong>المواقع:</strong> {$sCount} موقع</li>";
-            }
-            $html .= "</ol>";
-        }
-
-        if (!empty($res['matched_materials'])) {
-            $html .= "<p><strong>📦 المواد والمخزون والأسعار:</strong></p><ol>";
-            foreach ($res['matched_materials'] as $m) {
-                $name = htmlspecialchars($m['name'] ?? 'مادة');
-                $code = htmlspecialchars($m['resource_code'] ?? '');
-                $unit = htmlspecialchars($m['unit'] ?? '');
-                $priceInfo = '';
-                if (!empty($m['latest_price'])) {
-                    $priceVal = number_format((float) ($m['latest_price']['price'] ?? 0), 2);
-                    $supplier = htmlspecialchars($m['latest_price']['supplier'] ?? '');
-                    $priceInfo = " | <strong>السعر الحالي:</strong> {$priceVal} ر.س / {$unit} (المورد: {$supplier})";
-                }
-                $stock = $m['total_stock_in_projects'] ?? 0;
-                $html .= "<li><strong>{$name}</strong> [<code>{$code}</code>]{$priceInfo} | <strong>الرصيد المتاح بالمشاريع:</strong> {$stock} {$unit}</li>";
-            }
-            $html .= "</ol>";
-        }
-
-        if (!empty($res['matched_projects'])) {
-            $html .= "<p><strong>🏗️ المشاريع المرتبطة:</strong></p><ol>";
-            foreach ($res['matched_projects'] as $prj) {
-                $pName = htmlspecialchars($prj['name'] ?? 'مشروع');
-                $status = htmlspecialchars($prj['status'] ?? 'غير محدد');
-                $html .= "<li><strong>{$pName}</strong> (<span>الحالة: {$status}</span>)</li>";
-            }
-            $html .= "</ol>";
-        }
-
-        if (!empty($res['matched_orders'])) {
-            $html .= "<p><strong>📑 أوامر التوريد والشراء:</strong></p><ol>";
-            foreach ($res['matched_orders'] as $ord) {
-                $num = htmlspecialchars($ord['order_number'] ?? '');
-                $mat = htmlspecialchars($ord['material_name'] ?? '');
-                $qty = $ord['quantity'] ?? 0;
-                $status = htmlspecialchars($ord['status'] ?? '');
-                $html .= "<li><strong>طلب {$num}:</strong> {$mat} (الكمية: {$qty}) | <span>الحالة: {$status}</span></li>";
-            }
-            $html .= "</ol>";
-        }
-
-        if (empty($res['matched_people']) && empty($res['matched_materials']) && empty($res['matched_projects']) && empty($res['matched_orders'])) {
-            $html .= "<p>لم يتم العثور على سجلات تطابق استعلام البحث في قاعدة البيانات.</p>";
-        }
-
-        return $html;
-    }
-
-    /**
      * Dispatch tool call to query service.
      */
     protected function executeTool(User $user, string $toolName, array $args): mixed
     {
         return match ($toolName) {
-            'get_daily_field_reports' => $this->queryService->getDailyFieldReports($user, $args),
             'count_projects' => $this->queryService->countProjects($user, $args),
             'get_project_executive_status' => $this->queryService->getProjectExecutiveStatus($user, $args),
             'check_material_stock_and_quantities' => $this->queryService->checkMaterialStockAndQuantities($user, $args),
@@ -356,7 +267,6 @@ EOT;
             'get_combined_and_aggregated_reports' => $this->queryService->getCombinedAndAggregatedReports($user, $args),
             'get_suppliers_and_procurement_details' => $this->queryService->getSuppliersAndProcurementDetails($user, $args),
             'get_resource_prices_and_market_rates' => $this->queryService->getResourcePricesAndMarketRates($user, $args),
-            'global_contextual_search' => $this->queryService->globalContextualSearch($user, $args),
             default => [
                 'found' => false,
                 'message' => "الأداة '{$toolName}' غير مدعومة في النظام.",

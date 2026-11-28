@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <?php
 
 namespace App\Http\Requests\Api\V1\Dashboard;
@@ -51,3 +52,58 @@ class UnitRequest extends FormRequest
             ->toArray();
     }
 }
+=======
+<?php
+
+namespace App\Http\Requests\Api\V1\Dashboard;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class UnitRequest extends FormRequest
+{
+
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    protected function prepareForValidation()
+    {
+        $this->merge([]);
+    }
+
+    public function rules(): array
+    {
+        $rules = [
+            "name.en" => "required|string|max:255",
+            "name.ar" => "required|string|max:255",
+        ];
+        if($this->getMethod() == "POST")
+            return $this->postRules($rules);
+        elseif($this->getMethod() == "PUT" || $this->getMethod() == "PATCH" )
+            return $this->putPatchRules($rules);
+    }
+
+    public function attributes(): array
+    {
+        return [
+
+        ];
+    }
+
+    private function postRules(array $rules): array{
+        return $rules;
+    }
+
+    private function putPatchRules(array $rules): array{
+        return $rules;
+    }
+
+    public function bodyParameters(): array
+    {
+        return scribe_fluent()
+            ->parameter('is_active', 'boolean', '1')
+            ->toArray();
+    }
+}
+>>>>>>> 3b3a2e919529b8b2c610c7206d226b7267756d25

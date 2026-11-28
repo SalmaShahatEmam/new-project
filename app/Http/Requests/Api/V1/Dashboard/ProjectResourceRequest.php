@@ -27,7 +27,10 @@ class ProjectResourceRequest extends FormRequest
             "resources.*.quantity" => "required|numeric|min:1",
             "resources.*.location_id" => "required|exists:locations,id",
             "section_name" => "nullable|string|max:255",
+<<<<<<< HEAD
             "engineer_id" => "nullable|integer|exists:users,id",
+=======
+>>>>>>> 3b3a2e919529b8b2c610c7206d226b7267756d25
             "resources.*.note" => "nullable|string|max:1000",
         ];
     }

@@ -3,7 +3,10 @@
 namespace App\Http\Requests\ExecutiveAssistant;
 
 use Illuminate\Foundation\Http\FormRequest;
+<<<<<<< HEAD
 use Override;
+=======
+>>>>>>> 3b3a2e919529b8b2c610c7206d226b7267756d25
 
 class ExecutiveChatRequest extends FormRequest
 {
@@ -15,7 +18,10 @@ class ExecutiveChatRequest extends FormRequest
         return true;
     }
 
+<<<<<<< HEAD
   
+=======
+>>>>>>> 3b3a2e919529b8b2c610c7206d226b7267756d25
     /**
      * Get the validation rules that apply to the request.
      *

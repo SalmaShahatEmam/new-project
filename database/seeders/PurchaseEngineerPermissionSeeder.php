@@ -16,7 +16,6 @@ class PurchaseEngineerPermissionSeeder extends Seeder
             'locations',
             'suppliers',
             'units',
-          //  'resourcePrices'
         ];
 
         $methods = ['index', 'create', 'edit', 'delete', 'show', 'activate'];

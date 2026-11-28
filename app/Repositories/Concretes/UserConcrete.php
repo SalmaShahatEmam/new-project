@@ -54,9 +54,12 @@ class UserConcrete extends BaseConcrete implements UserContract
 
 
             $filtered = $this->cleanUpAttributes($attributes);
+        //    dd($filtered);
             $model = tap($model)->update($filtered)->fresh();
             $role = Role::findOrFail($role_id);
+
             $model->syncRoles([$role]);
+
           
             return $model;
         }
